@@ -18,10 +18,8 @@ export const addProduct = (req,res)=>{
 
 export const deleteProduct = (req,res)=>{
     let id = Number(req.params.id);
-    let productToUpdate = products.find((product)=>product.productId === id);//find the product to update
-    if(!productToUpdate) res.status(404).send("Product Not Found");//if couldn't find the requested product return page not found
-    
-
+    let newProductsArray = products.filter((product)=>product.productId!=id);
+    res.json({message:"Product delted successfully",newProductsArray})
 };
 
 //Update a product
